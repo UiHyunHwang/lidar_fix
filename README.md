@@ -16,6 +16,18 @@
 
 노드는 기본으로 `/ouster/points`에서 `sensor_msgs/msg/PointCloud2`를 받아 보정된 점군을 `/ouster/points/fix`로 발행합니다. [노드 구현](lidar_fix/src/lidar_fix_node.cpp) · [실행 설정](lidar_fix/launch/lidar_fix.launch.xml)
 
+## 실험 결과
+
+논문 그림 3의 점군을 환경별로 비교했습니다. 빨간색은 원래 위치에 있는 점, 노란색은 지면으로 옮긴 점입니다. 마지막 열은 발표 표 1에 보고된 지면 높이 추정 오차(RMSE)입니다.
+
+| 실험 환경 | 원본 점군 | 단순 복원 | 제안 방법 | 지면 높이 RMSE (m) |
+| --- | --- | --- | --- | ---: |
+| A · 평평한 복도 | ![복도 원본](docs/images/results/corridor-raw.png) | ![복도 단순 복원](docs/images/results/corridor-naive.png) | ![복도 제안 방법](docs/images/results/corridor-ours.png) | 0.022 |
+| B · 구덩이 | ![구덩이 원본](docs/images/results/pit-raw.png) | ![구덩이 단순 복원](docs/images/results/pit-naive.png) | ![구덩이 제안 방법](docs/images/results/pit-ours.png) | 0.035 |
+| C · 내려가는 계단 | ![계단 원본](docs/images/results/stairs-raw.png) | ![계단 단순 복원](docs/images/results/stairs-naive.png) | ![계단 제안 방법](docs/images/results/stairs-ours.png) | 0.021 |
+
+평평한 복도(A)에서는 두 방법 모두 반사로 비어 보이던 바닥을 복원했습니다. 지면 아래의 모든 점을 바닥으로 옮기는 단순 복원은 구덩이(B)와 계단(C)의 단차까지 메웠습니다. 제안 방법은 주변의 허상 점을 복원하면서 두 지형의 형상을 보존했습니다.
+
 해당 연구는 2026년 평창에서 개최된 KRoC에서 「대칭점 검사를 활용한 실내 LiDAR 지면 반사 복원 방법」 이름으로 발표되었습니다.
 
 [KRoC 논문 최종본 (PDF)](docs/KROC_논문_최종.pdf)
