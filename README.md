@@ -17,3 +17,5 @@
 노드는 기본으로 `/ouster/points`에서 `sensor_msgs/msg/PointCloud2`를 받아 보정된 점군을 `/ouster/points/fix`로 발행합니다. [노드 구현](lidar_fix/src/lidar_fix_node.cpp) · [실행 설정](lidar_fix/launch/lidar_fix.launch.xml)
 
 그림 출처는 KRoC 발표 「대칭점 검사를 활용한 실내 LiDAR 지면 반사 복원 방법」의 그림 2와 3입니다.
+
+[KRoC 논문 최종본 (PDF)](docs/KROC_논문_최종.pdf)
