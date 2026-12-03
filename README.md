@@ -1,10 +1,10 @@
 # lidar_fix
 
-광택이 있는 실내 바닥에서 LiDAR 빔이 반사되면 물체의 일부가 바닥 아래에 있는 것처럼 측정될 수 있습니다. `lidar_fix`는 이런 허상 점을 찾아 빔이 처음 바닥에 닿은 위치로 되돌리는 ROS 2 패키지입니다.
+광택이 있는 실내 바닥에서 LiDAR 빔이 반사되면 물체의 3차원 point가 바닥 아래에 있는 것처럼 측정될 수 있습니다. `lidar_fix`는 이런 허상 점을 찾아 빔이 처음 바닥에 닿은 위치로 되돌리는 ROS 2 패키지입니다.
 
 ![실내 LiDAR 점군의 측면 모습과 위에서 본 복원 전후 비교](docs/images/ground-restoration.png)
 
-*가운데는 복원 전, 오른쪽은 복원 후입니다. 허상 점을 바닥으로 되돌리면 지면으로 인식된 영역(파란색)이 더 넓게 이어집니다.*
+*가운데는 복원 전, 오른쪽은 복원 후입니다. 허상 점을 바닥으로 되돌리면 지면으로 인식된 영역(파란색)이 더 dense해진다는 것을 알 수 있습니다.*
 
 ## 복원 원리
 
@@ -16,6 +16,6 @@
 
 노드는 기본으로 `/ouster/points`에서 `sensor_msgs/msg/PointCloud2`를 받아 보정된 점군을 `/ouster/points/fix`로 발행합니다. [노드 구현](lidar_fix/src/lidar_fix_node.cpp) · [실행 설정](lidar_fix/launch/lidar_fix.launch.xml)
 
-그림 출처는 KRoC 발표 「대칭점 검사를 활용한 실내 LiDAR 지면 반사 복원 방법」의 그림 2와 3입니다.
+해당 연구는 2026년 평창에서 개최된 KRoC에서 「대칭점 검사를 활용한 실내 LiDAR 지면 반사 복원 방법」 이름으로 발표되었습니다.
 
 [KRoC 논문 최종본 (PDF)](docs/KROC_논문_최종.pdf)
